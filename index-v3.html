@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f72585">
+<title>Happy Birthday, Sayang! 💗</title>
+<style>
+:root{--pink:#f72585;--pink2:#ff79b0;--pale:#fff0f6;--ink:#61213f;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#ffd6e8 0,transparent 32%),radial-gradient(circle at 90% 85%,#ffc0dc 0,transparent 30%),linear-gradient(135deg,#fff7fb,#ffd9e9);font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:18px;overflow-x:hidden}
+.sparkle{position:fixed;color:#f72585;opacity:.45;pointer-events:none;animation:float 6s ease-in-out infinite}
+.s1{top:8%;left:8%;font-size:24px}.s2{top:15%;right:9%;font-size:19px;animation-delay:1s}.s3{bottom:10%;left:12%;font-size:22px;animation-delay:2s}.s4{bottom:14%;right:8%;font-size:26px;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-13px) rotate(12deg)}}
+.card{width:min(100%,440px);min-height:690px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);border-radius:30px;padding:24px 22px 20px;box-shadow:0 22px 65px rgba(179,35,99,.18),inset 0 1px 0 white;backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.card:before,.card:after{content:"";position:absolute;width:120px;height:120px;border:1px solid #ffc1dc;border-radius:50%;opacity:.5;pointer-events:none}
+.card:before{top:-78px;right:-55px}.card:after{bottom:-85px;left:-55px}
+.topline{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#c34b83;text-transform:uppercase}
+.pill{background:#fff0f6;border:1px solid #ffd1e4;border-radius:30px;padding:7px 11px}
+.page{display:none;text-align:center;min-height:525px;padding:34px 5px 12px;animation:fade .45s ease}
+.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes fade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#d34b8a;font-weight:700;margin-bottom:13px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;color:#a91e60;line-height:1.15;margin:0 0 18px}
+h1{font-size:clamp(34px,9vw,47px)}h2{font-size:clamp(29px,7vw,36px)}
+p{font-size:15px;line-height:1.85;margin:0 auto;max-width:330px;color:#75405a}
+.hero-art{font-size:76px;line-height:1.35;margin:10px 0 20px;filter:drop-shadow(0 8px 12px rgba(217,52,125,.16))}
+.mini-art{font-size:54px;margin:4px 0 20px}
+.note{background:linear-gradient(135deg,#fff3f8,#ffe4ef);border:1px solid #ffd1e4;border-radius:20px;padding:18px 16px;margin-top:22px;box-shadow:0 8px 24px rgba(211,75,138,.08)}
+.signature{font-family:Georgia,'Times New Roman',serif;font-style:italic;color:#c02d73;margin-top:20px;font-size:18px}
+.controls{display:flex;gap:10px;justify-content:center;margin-top:18px;width:100%}
+button{border:0;border-radius:30px;padding:13px 19px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+button:active{transform:scale(.97)}
+.primary{background:linear-gradient(135deg,#f72585,#d91670);color:white;box-shadow:0 8px 20px rgba(247,37,133,.25);flex:1}
+.secondary{background:#fff0f6;color:#b32368;border:1px solid #ffd1e4;min-width:105px}
+.dots{display:flex;justify-content:center;gap:6px;margin:17px 0 0}
+.dot{width:7px;height:7px;border-radius:9px;background:#f5c0d7;transition:.2s}.dot.on{width:21px;background:#f72585}
+.musicrow{display:flex;align-items:center;gap:9px;justify-content:center;margin-top:13px;font-size:12px;color:#a34470}
+.musicrow input{display:none}
+.musiclabel{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.footer{font-size:10px;color:#c47a9d;text-align:center;margin-top:8px}
+@media(max-height:760px){.card{min-height:0;padding:19px 18px}.page{min-height:440px;padding-top:20px}.hero-art{font-size:62px;margin:5px 0 13px}.mini-art{font-size:45px;margin-bottom:12px}}
+</style>
+</head>
+<body>
+<div class="sparkle s1">✦</div><div class="sparkle s2">♡</div><div class="sparkle s3">✧</div><div class="sparkle s4">♥</div>
+<main class="card">
+  <div class="topline"><span>For someone special</span><span class="pill" id="counter">01 / 09</span></div>
+
+  <section class="page active">
+    <div class="eyebrow">A little surprise for you</div>
+    <div class="hero-art">🎀💗🧸</div>
+    <h1>Happy Birthday,<br>Sayang! 🎂</h1>
+    <p>Hari ini adalah hari spesial untuk seseorang yang begitu berarti. Semoga halaman kecil ini bisa membuat harimu semakin indah.</p>
+    <div class="note"><p>Untuk Syafia, dengan banyak doa baik dan kasih sayang. 🌷</p></div>
+    <div class="controls"><button class="primary" onclick="openCard()">Klik untuk Membuka Kartu 🎁</button></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Page 02 · A special day</div><div class="mini-art">🧁🌸</div>
+    <h2>Today Is All About You</h2>
+    <p>Selamat bertambah usia, Sayang. Semoga hari ini dipenuhi senyum, kejutan kecil, dan hal-hal baik yang membuatmu bahagia.</p>
+    <div class="signature">With love, always 💌</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Page 03 · My favorite person</div><div class="mini-art">🐻💕</div>
+    <h2>You Make Days Brighter</h2>
+    <p>Terima kasih sudah hadir dan membawa banyak warna dalam hari-hariku. Hal-hal sederhana terasa lebih berkesan saat bisa dibagi denganmu.</p>
+    <div class="note"><p>Semoga kamu selalu punya alasan untuk tersenyum, bahkan di hari yang biasa saja. ✨</p></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Page 04 · My wishes</div><div class="mini-art">🎂🕯️</div>
+    <h2>All The Best For You</h2>
+    <p>Semoga selalu diberi kesehatan, hati yang tenang, kebahagiaan, dan orang-orang baik yang tulus menyayangimu.</p>
+    <div class="signature">May your wishes come true 🌷</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Page 05 · Keep shining</div><div class="mini-art">🌙⭐</div>
+    <h2>Chase Your Dreams</h2>
+    <p>Jangan takut mengejar impianmu. Semoga setiap langkahmu dimudahkan, setiap usahamu membuahkan hasil, dan kamu selalu percaya pada dirimu sendiri.</p>
+    <div class="note"><p>Pelan-pelan juga tidak apa-apa. Yang penting tetap melangkah. 💗</p></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Page 06 · More moments</div><div class="mini-art">📸🐱</div>
+    <h2>More Memories Together</h2>
+    <p>Semoga masih banyak cerita baik yang bisa kita buat bersama: tawa sederhana, obrolan panjang, dan kenangan yang kelak selalu kita ingat.</p>
+    <div class="signature">To more lovely moments ♡</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Page 07 · Our little story</div><div class="mini-art">💐💞</div>
+    <h2>Our Little Story</h2>
+    <p>Setiap momen bersamamu punya cerita tersendiri. Terima kasih untuk waktu, perhatian, dan hal-hal kecil yang mungkin terlihat sederhana, tetapi berarti.</p>
+    <div class="note"><p>Semoga cerita baik kita terus bertambah. 🦋</p></div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Page 08 · A little reminder</div><div class="mini-art">💗🫶</div>
+    <h2>A Little Reminder</h2>
+    <p>Jangan lupa bahagia, jangan terlalu keras pada diri sendiri, dan jangan menyerah saat keadaan terasa sulit. Kamu berharga, dan kamu pantas mendapatkan hal-hal baik.</p>
+    <div class="signature">Always be proud of yourself ✨</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Page 09 · From my heart</div><div class="mini-art">🌹💌</div>
+    <h2>Thank You, Sayang</h2>
+    <p>Terima kasih sudah menjadi bagian dari cerita hidupku. Selamat ulang tahun, Syafia. Semoga tahun ini membawa banyak kebahagiaan dan kenangan indah untukmu.</p>
+    <div class="signature">I love you, Sayang. 💗</div>
+    <div class="note"><p>Happy birthday once again! 🎀</p></div>
+    <div class="controls"><button class="primary" onclick="restartCard()">💗 Baca Lagi</button></div>
+  </section>
+
+  <div class="controls" id="nav" style="display:none">
+    <button class="secondary" id="prev" onclick="move(-1)">👈 Back</button>
+    <button class="primary" id="next" onclick="move(1)">Next page 👉🏻</button>
+  </div>
+  <div class="dots" id="dots" style="display:none"></div>
+  <div class="musicrow" id="musicrow" style="display:none">
+    <span id="musicStatus">♫ Melodi Happy Birthday (100%)</span>
+    <label class="musiclabel" for="musicFile">(Ganti lagu)</label>
+    <input id="musicFile" type="file" accept="audio/*">
+    <button class="secondary" style="padding:7px 12px;min-width:0" id="musicToggle" onclick="toggleMusic()">⏸</button>
+  </div>
+  <div class="footer">Made with love · just for you ♡</div>
+</main>
+<audio id="music" src="lagu.mp3" autoplay loop preload="auto"></audio>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+let current=0, objectUrl=null, usingSynth=false, isSynthPlaying=false, synthTimer=null, audioCtx=null, started=false;
+const audio=document.getElementById('music');
+audio.volume=1.0;
+
+function showPage(n){
+  pages[current].classList.remove('active');
+  current=Math.max(0,Math.min(pages.length-1,n));
+  pages[current].classList.add('active');
+  document.getElementById('counter').textContent=String(current+1).padStart(2,'0')+' / 09';
+  const nav=document.getElementById('nav');
+  const dots=document.getElementById('dots');
+  const musicrow=document.getElementById('musicrow');
+  if(current===0){
+    nav.style.display='none';
+    dots.style.display='none';
+  } else {
+    nav.style.display='flex';
+    dots.style.display='flex';
+    musicrow.style.display='flex';
+    document.getElementById('next').style.display=current===pages.length-1?'none':'block';
+  }
+  dots.innerHTML=pages.map((_,i)=>`<span class="dot ${i===current?'on':''}"></span>`).join('');
+}
+
+function playMusicBox(){
+  if(isSynthPlaying) return;
+  usingSynth=true;
+  isSynthPlaying=true;
+  document.getElementById('musicStatus').textContent='♫ Melodi Happy Birthday (100%)';
+  document.getElementById('musicToggle').textContent='⏸';
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  
+  const masterGain=audioCtx.createGain();
+  masterGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
+  masterGain.connect(audioCtx.destination);
+
+  const notes=[
+    [261.63,0.4],[261.63,0.4],[293.66,0.8],[261.63,0.8],[349.23,0.8],[329.63,1.4],
+    [261.63,0.4],[261.63,0.4],[293.66,0.8],[261.63,0.8],[392.00,0.8],[349.23,1.4],
+    [261.63,0.4],[261.63,0.4],[523.25,0.8],[440.00,0.8],[349.23,0.8],[329.63,0.8],[293.66,1.4],
+    [466.16,0.4],[466.16,0.4],[440.00,0.8],[349.23,0.8],[392.00,0.8],[349.23,1.6]
+  ];
+  let idx=0;
+  function nextNote(){
+    if(!isSynthPlaying) return;
+    const [freq,dur]=notes[idx];
+    const osc=audioCtx.createOscillator();
+    const osc2=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.type='triangle';
+    osc2.type='sine';
+    osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+    osc2.frequency.setValueAtTime(freq*2,audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.85,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
+    osc.connect(gain);
+    osc2.connect(gain);
+    gain.connect(masterGain);
+    osc.start();
+    osc2.start();
+    osc.stop(audioCtx.currentTime+dur);
+    osc2.stop(audioCtx.currentTime+dur);
+    idx=(idx+1)%notes.length;
+    synthTimer=setTimeout(nextNote, dur*650);
+  }
+  nextNote();
+}
+
+function stopMusicBox(){
+  isSynthPlaying=false;
+  clearTimeout(synthTimer);
+}
+
+function startAudioFull(){
+  if(started) return;
+  audio.volume=1.0;
+  audio.play().then(()=>{
+    started=true;
+    usingSynth=false;
+    document.getElementById('musicStatus').textContent='♫ Musik latar (100%)';
+    document.getElementById('musicToggle').textContent='⏸';
+  }).catch(()=>{
+    playMusicBox();
+    if(audioCtx && audioCtx.state==='running') started=true;
+  });
+}
+
+window.addEventListener('load', startAudioFull);
+['click','touchstart','pointerdown','keydown'].forEach(evt=>{
+  document.addEventListener(evt, startAudioFull, {once:true});
+});
+
+function openCard(){
+  showPage(1);
+  startAudioFull();
+}
+
+function move(step){showPage(current+step);}
+function restartCard(){showPage(0);}
+
+function toggleMusic(){
+  if(usingSynth){
+    if(isSynthPlaying){
+      stopMusicBox();
+      document.getElementById('musicToggle').textContent='▶';
+    } else {
+      playMusicBox();
+    }
+    return;
+  }
+  if(audio.paused){
+    audio.volume=1.0;
+    audio.play();
+    document.getElementById('musicToggle').textContent='⏸';
+  } else {
+    audio.pause();
+    document.getElementById('musicToggle').textContent='▶';
+  }
+}
+
+document.getElementById('musicFile').addEventListener('change',e=>{
+  const file=e.target.files[0];if(!file)return;
+  stopMusicBox();
+  usingSynth=false;
+  started=true;
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+  objectUrl=URL.createObjectURL(file);
+  audio.src=objectUrl;
+  audio.volume=1.0;
+  audio.loop=true;
+  audio.play().then(()=>{
+    document.getElementById('musicStatus').textContent='♫ '+file.name.slice(0,18);
+    document.getElementById('musicToggle').textContent='⏸';
+  }).catch(()=>{});
+});
+
+showPage(0);
+</script>
+</body>
+</html>
